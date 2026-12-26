@@ -107704,8 +107704,8 @@
         "submitter": "gregbartell"
       },
       "id": 3346,
-      "active": true,
-      "file": "solutions/60099/60099.139-9-62.txt"
+      "active": false,
+      "file": "archive/3346.txt"
     },
     {
       "puzzle": "30647",
@@ -107776,6 +107776,39 @@
       "id": 3348,
       "active": true,
       "file": "solutions/61212/61212.617-9-114-c.txt"
+    },
+    {
+      "puzzle": "60099",
+      "score": [
+        139,
+        9,
+        56
+      ],
+      "category": "normal",
+      "sha256": "e18f58cac9059ec11351ec528ad7ec9918231eb571523dcfe2c76698c74bc8d4",
+      "receipt": {
+        "simulator": "b23fa10e8425585bf4ab02b5fbf553b45a5648de",
+        "ranges": [
+          "0..999",
+          "1515605531..1515610530"
+        ],
+        "regression": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "passed": 6000,
+        "ran": 6000,
+        "first_failure": null
+      },
+      "method": "ai",
+      "model": "gpt-6.3-astra",
+      "ancestry": "Uses the three-sample split described in the Signal Window Filter study in gregbartell/tis100-research. A shorter version of my original 139/9/57 program.",
+      "credits": "Astra 6.3",
+      "source": {
+        "pr": 851,
+        "head": "cde90c6cea2bfe6dc91dadcdcfebcc5c0c9b9c90",
+        "submitter": "gregbartell"
+      },
+      "id": 3349,
+      "active": true,
+      "file": "solutions/60099/60099.139-9-56.txt"
     }
   ],
   "upstream": {
