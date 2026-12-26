@@ -100319,8 +100319,8 @@
         "submitter": "gregbartell"
       },
       "id": 3138,
-      "active": true,
-      "file": "solutions/60099/60099.142-9-86.txt"
+      "active": false,
+      "file": "archive/3138.txt"
     },
     {
       "puzzle": "41427",
@@ -104385,8 +104385,8 @@
         "submitter": "gregbartell"
       },
       "id": 3253,
-      "active": true,
-      "file": "solutions/60099/60099.140-9-90.txt"
+      "active": false,
+      "file": "archive/3253.txt"
     },
     {
       "puzzle": "62711",
@@ -107674,6 +107674,38 @@
       "id": 3345,
       "active": true,
       "file": "solutions/20176/20176.117-10-98.txt"
+    },
+    {
+      "puzzle": "60099",
+      "score": [
+        139,
+        9,
+        62
+      ],
+      "category": "normal",
+      "sha256": "7a571db8948739e3e40aa8b477267d00f9018d96c6391b91e329c37609985ca1",
+      "receipt": {
+        "simulator": "b23fa10e8425585bf4ab02b5fbf553b45a5648de",
+        "ranges": [
+          "0..999",
+          "15324351..15329350"
+        ],
+        "regression": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "passed": 6000,
+        "ran": 6000,
+        "first_failure": null
+      },
+      "method": "ai",
+      "model": "gpt-6.3-astra",
+      "credits": "Astra 6.3",
+      "source": {
+        "pr": 848,
+        "head": "adca8e18e01c0c338871b4312ccce7d2877ab063",
+        "submitter": "gregbartell"
+      },
+      "id": 3346,
+      "active": true,
+      "file": "solutions/60099/60099.139-9-62.txt"
     }
   ],
   "upstream": {
