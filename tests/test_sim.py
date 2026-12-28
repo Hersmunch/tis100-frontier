@@ -17,7 +17,20 @@ class Score(unittest.TestCase):
         file = next(Path("tests/fixtures").glob("*.84-5-9.txt"))
         result = measure(file, "10981")
         self.assertEqual(result["score"], [84, 5, 9])
-        self.assertGreaterEqual(result["receipt"]["passed"], 6000)
+        self.assertEqual(result["receipt"]["ran"], 100000)
+
+    def test_seed_ranges_match_leaderboard_bot(self):
+        file = ROOT / "solutions/32050/32050.95-11-108.txt"
+        with patch("subprocess.run") as run:
+            run.return_value.returncode = 0
+            run.return_value.stdout = b"score: 95/11/108 PR: 100.0% (100000/100000)\n"
+            run.return_value.stderr = b""
+            receipt = measure(file, "32050")["receipt"]
+        expected = ["100000..199996", "200009", "200108", "201545"]
+        self.assertEqual(receipt["ranges"], expected)
+        self.assertEqual(receipt["ran"], 100000)
+        command = run.call_args.args[0]
+        self.assertEqual(command[command.index("--seeds") + 1], ",".join(expected))
 
     def test_fixed_output_puzzles_only_run_fixed_tests(self):
         for puzzle, score in (
@@ -27,9 +40,16 @@ class Score(unittest.TestCase):
         ):
             with self.subTest(puzzle=puzzle):
                 file = ROOT / f"tests/fixtures/{puzzle}.{score}.txt"
-                receipt = measure(file, puzzle)["receipt"]
+                with patch("subprocess.run") as run:
+                    run.return_value.returncode = 0
+                    run.return_value.stdout = f"score: {score.replace('-', '/')}\n".encode()
+                    run.return_value.stderr = b""
+                    receipt = measure(file, puzzle)["receipt"]
                 self.assertEqual(receipt["ranges"], [])
                 self.assertEqual(receipt["ran"], 0)
+                command = run.call_args.args[0]
+                self.assertNotIn("--seeds", command)
+                self.assertEqual(command[command.index("-r") + 1], "0")
 
     def test_sandbox_mounts_numeric_lua_spec_read_only(self):
         file = ROOT / "tests/fixtures/SPEC26159035.177-6-43.txt"
@@ -94,9 +114,10 @@ class Score(unittest.TestCase):
 
     def test_exposure_mask_viewer_skips_invalid_seeds(self):
         file = next((ROOT / "solutions/52544").glob("*.txt"))
-        with patch("secrets.randbelow", return_value=0):
+        with patch("subprocess.run") as run:
+            run.return_value.returncode = 0
+            run.return_value.stdout = b"score: 505/11/151 PR: 999.9% (99953/99953)\n"
+            run.return_value.stderr = b""
             receipt = measure(file, "52544")["receipt"]
-        self.assertEqual(receipt["ranges"][:2], ["0..999", "1000..5999"])
-        # Of seeds 0 through 5999, 47 are invalid. Later Regression Seeds may be too.
-        self.assertGreaterEqual(receipt["ran"], 5953)
-        self.assertLessEqual(receipt["ran"], 5953 + len(receipt["ranges"][2:]))
+        self.assertEqual(receipt["ranges"], ["100000..199998", "200014"])
+        self.assertEqual(receipt["ran"], 99953)
