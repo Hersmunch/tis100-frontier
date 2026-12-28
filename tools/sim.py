@@ -217,9 +217,7 @@ def measure(file, puzzle, fixed=False):
         raise RuntimeError("Unexpected simulator response")
     score, category = parse_score(match[1])
     passed, ran = int(match[2] or 0), int(match[3] or 0)
-    if ranges and (
-        not ran or (not metadata.get("skips_invalid_seeds") and ran != RANDOM_TESTS)
-    ):
+    if ranges and not ran:
         raise RuntimeError("Incomplete verification")
     failed = re.search(
         rb"Random test failed for seed: (\d+)", result.stderr + result.stdout

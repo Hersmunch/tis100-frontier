@@ -32,6 +32,16 @@ class Score(unittest.TestCase):
         command = run.call_args.args[0]
         self.assertEqual(command[command.index("--seeds") + 1], ",".join(expected))
 
+    def test_total_cycle_limit_can_stop_before_all_seed_ranges_run(self):
+        file = ROOT / "tests/fixtures/10981.84-5-9.txt"
+        with patch("subprocess.run") as run:
+            run.return_value.returncode = 0
+            run.return_value.stdout = b"score: 84/5/9 PR: 100.0% (71780/71780)\n"
+            run.return_value.stderr = b""
+            receipt = measure(file, "10981")["receipt"]
+        self.assertEqual(receipt["ranges"], ["100000..199999"])
+        self.assertEqual(receipt["ran"], 71780)
+
     def test_fixed_output_puzzles_only_run_fixed_tests(self):
         for puzzle, score in (
             ("NEXUS.11.711.2", "2876-2-27"),
