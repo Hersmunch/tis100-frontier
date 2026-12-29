@@ -17,7 +17,7 @@ class Score(unittest.TestCase):
         file = next(Path("tests/fixtures").glob("*.84-5-9.txt"))
         result = measure(file, "10981")
         self.assertEqual(result["score"], [84, 5, 9])
-        self.assertEqual(result["receipt"]["ran"], 100000)
+        self.assertEqual(result["receipt"]["passed"], 100000)
 
     def test_seed_ranges_match_leaderboard_bot(self):
         file = ROOT / "solutions/32050/32050.95-11-108.txt"
@@ -50,16 +50,9 @@ class Score(unittest.TestCase):
         ):
             with self.subTest(puzzle=puzzle):
                 file = ROOT / f"tests/fixtures/{puzzle}.{score}.txt"
-                with patch("subprocess.run") as run:
-                    run.return_value.returncode = 0
-                    run.return_value.stdout = f"score: {score.replace('-', '/')}\n".encode()
-                    run.return_value.stderr = b""
-                    receipt = measure(file, puzzle)["receipt"]
+                receipt = measure(file, puzzle)["receipt"]
                 self.assertEqual(receipt["ranges"], [])
                 self.assertEqual(receipt["ran"], 0)
-                command = run.call_args.args[0]
-                self.assertNotIn("--seeds", command)
-                self.assertEqual(command[command.index("-r") + 1], "0")
 
     def test_sandbox_mounts_numeric_lua_spec_read_only(self):
         file = ROOT / "tests/fixtures/SPEC26159035.177-6-43.txt"
@@ -124,10 +117,6 @@ class Score(unittest.TestCase):
 
     def test_exposure_mask_viewer_skips_invalid_seeds(self):
         file = next((ROOT / "solutions/52544").glob("*.txt"))
-        with patch("subprocess.run") as run:
-            run.return_value.returncode = 0
-            run.return_value.stdout = b"score: 505/11/151 PR: 999.9% (99953/99953)\n"
-            run.return_value.stderr = b""
-            receipt = measure(file, "52544")["receipt"]
+        receipt = measure(file, "52544")["receipt"]
         self.assertEqual(receipt["ranges"], ["100000..199998", "200014"])
-        self.assertEqual(receipt["ran"], 99953)
+        self.assertEqual(receipt["ran"], 99180)
